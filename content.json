@@ -1,0 +1,18 @@
+{
+  "site": {
+    "logo": "images/fc knaagdier logo.jpg",
+    "backgroundImage": "images/wood.jpg"
+  },
+  "videos": [
+    {
+      "title": "Mijn omas videobandenspeler",
+      "src": "audio/mijn omas videobandenspeler.mp3",
+      "poster": "images/videobandenspeler.jpg"
+    },
+    {
+      "title": "10.000 beukennoten",
+      "src": "audio/10.000 beukennoten.mp3",
+      "poster": "images/beukennoot.jpg"
+    }
+  ]
+}
