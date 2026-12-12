@@ -4,6 +4,11 @@
     "backgroundImage": "images/wood.jpg"
   },
   "videos": [
+      {
+      "title": "Hout en Beukennoten",
+      "src": "audio/Hout en Beukennoten.mp3",
+      "poster": "images/Hout en Beukennoten.jpg"
+    },
     {
       "title": "Trumps Droom",
       "src": "audio/Trumps Droom.mp3",
