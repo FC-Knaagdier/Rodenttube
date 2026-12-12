@@ -126,6 +126,32 @@
       margin-bottom: 8px;
     }
 
+    /* --- zoekbalk (groot en met duidelijke focus voor TV-afstandsbediening) --- */
+    .search {
+      margin-bottom: 20px;
+    }
+
+    .search input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px 16px;
+      font-size: 1.4rem;
+      background: #000;
+      color: #adff2f;
+      border: 2px solid #222;
+      border-radius: 10px;
+    }
+
+    .search input::placeholder {
+      color: #6b8e23;
+    }
+
+    .search input:focus {
+      outline: none;
+      border-color: #adff2f;
+      box-shadow: 0 0 0 4px rgba(173, 255, 47, 0.3);
+    }
+
     /* Verberg focusring van media/iframes terwijl de age-gate open is */
     .ag-open video:focus,
     .ag-open audio:focus,
@@ -224,6 +250,10 @@
   </header>
 
   <main>
+    <div class="search">
+      <input type="search" id="search-input" placeholder="Zoeken op titel..." aria-label="Zoeken" autocomplete="off" />
+    </div>
+    <p id="no-results" class="hint" style="display:none;">Geen resultaten gevonden.</p>
     <div id="video-container">
       <p id="status-msg">Inhoud laden...</p>
     </div>
@@ -315,6 +345,7 @@ const state = {
   currentIndex: 0,
   videoElements: [],
   videoData: [],
+  visibleIndexes: [],
   columns: window.innerWidth >= 768 ? 2 : 1
 };
 
@@ -738,6 +769,7 @@ async function loadContent() {
 
     state.videoData = data.videos;
     renderVideosDownloadOnPlay(state.videoData);
+    applySearch();
 
     if (status) status.style.display = 'none';
   } catch (err) {
@@ -746,19 +778,62 @@ async function loadContent() {
     if (status) status.style.display = 'none';
   }
 }
+/* ===== zoeken op titel (ook bruikbaar met afstandsbediening / schermtoetsenbord) ===== */
+const searchInput = document.getElementById('search-input');
+const noResults = document.getElementById('no-results');
+
+function applySearch() {
+  const words = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  state.visibleIndexes = [];
+
+  state.videoData.forEach((item, index) => {
+    const title = (item.title || '').toLowerCase();
+    const match = words.every(word => title.indexOf(word) !== -1);
+    const wrap = document.getElementById('wrap-' + index);
+    if (wrap) wrap.style.display = match ? '' : 'none';
+    if (match) state.visibleIndexes.push(index);
+  });
+
+  noResults.style.display = (state.visibleIndexes.length || !state.videoData.length) ? 'none' : '';
+  // zorg dat de focus niet op een verborgen video blijft staan
+  if (state.visibleIndexes.length && state.visibleIndexes.indexOf(state.currentIndex) === -1) {
+    state.currentIndex = state.visibleIndexes[0];
+  }
+}
+
+searchInput.addEventListener('input', applySearch);
+// oudere TV-browsers vuren soms geen input-event: keyup als vangnet
+searchInput.addEventListener('keyup', applySearch);
+// pijl omlaag springt van de zoekbalk naar de resultaten
+searchInput.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' && state.visibleIndexes.length) {
+    e.preventDefault();
+    updateFocus();
+  }
+});
+
 /* ===== keyboard navigation (arrows + Enter/Space) ===== */
 document.addEventListener('keydown', (e) => {
-  const total = state.videoElements.length;
-  if (!total) return;
+  const visible = state.visibleIndexes;
+  if (!visible.length) return;
 
   const activeEl = document.activeElement;
   const isVideoFocused = activeEl && (activeEl.tagName === 'AUDIO' || activeEl.tagName === 'VIDEO');
   if (isVideoFocused) return; // don't interfere
+  if (activeEl === searchInput) return; // zoekbalk gebruikt eigen toetsen (tekst, spatie)
 
-  if (e.key === 'ArrowRight') { e.preventDefault(); state.currentIndex = (state.currentIndex + 1) % total; updateFocus(); }
-  else if (e.key === 'ArrowLeft') { e.preventDefault(); state.currentIndex = (state.currentIndex - 1 + total) % total; updateFocus(); }
-  else if (e.key === 'ArrowDown') { e.preventDefault(); state.currentIndex = Math.min(total - 1, state.currentIndex + state.columns); updateFocus(); }
-  else if (e.key === 'ArrowUp') { e.preventDefault(); state.currentIndex = Math.max(0, state.currentIndex - state.columns); updateFocus(); }
+  // navigeer alleen door de zichtbare (gefilterde) items
+  const total = visible.length;
+  const pos = Math.max(0, visible.indexOf(state.currentIndex));
+
+  if (e.key === 'ArrowRight') { e.preventDefault(); state.currentIndex = visible[(pos + 1) % total]; updateFocus(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); state.currentIndex = visible[(pos - 1 + total) % total]; updateFocus(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); state.currentIndex = visible[Math.min(total - 1, pos + state.columns)]; updateFocus(); }
+  else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (pos < state.columns) searchInput.focus(); // bovenste rij: terug naar de zoekbalk
+    else { state.currentIndex = visible[pos - state.columns]; updateFocus(); }
+  }
   else if (e.key === 'Enter' || e.key === ' ') {
     const focused = document.activeElement;
     if (!focused || !focused.classList || !focused.classList.contains('video-wrapper')) {

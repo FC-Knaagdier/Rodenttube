@@ -5,6 +5,11 @@
   },
   "videos": [
     {
+      "title": "Trumps Droom",
+      "src": "audio/Trumps Droom.mp3",
+      "poster": "images/bever trump.png"
+    },
+    {
       "title": "Mijn omas videobandenspeler",
       "src": "audio/mijn omas videobandenspeler.mp3",
       "poster": "images/videobandenspeler.jpg"
