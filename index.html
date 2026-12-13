@@ -539,7 +539,7 @@ function renderVideosDownloadOnPlay(videoData) {
     wrap.tabIndex = 0;
 
     const title = document.createElement('h2');
-    title.innerText = item.title || ('Video ' + (index+1));
+    title.innerText = item.title || ('Muziek ' + (index+1));
 
     const frame = document.createElement('div');
     frame.className = 'video-frame';
@@ -765,17 +765,17 @@ async function loadContent() {
     const resp = await fetch('content.json?v=' + Date.now());
     if (!resp.ok) throw new Error('Kan content.json niet laden (HTTP ' + resp.status + ')');
     const data = await resp.json();
-    if (!data || !Array.isArray(data.videos)) throw new Error('content.json heeft geen "videos" array');
+    if (!data || !Array.isArray(data.muziek)) throw new Error('content.json heeft geen "muziek" array');
 
     // Encode video src URLs to handle spaces and special characters
-    data.videos.forEach(video => {
+    data.muziek.forEach(video => {
       if (video.src) video.src = encodeURI(video.src);
     });
 
     if (data.site && data.site.logo) document.getElementById('site-header').innerHTML = '<img src="' + data.site.logo + '" alt="Logo">';
     if (data.site && data.site.backgroundImage) document.body.style.backgroundImage = "url('" + data.site.backgroundImage + "')";
 
-    state.videoData = data.videos;
+    state.videoData = data.muziek;
     renderVideosDownloadOnPlay(state.videoData);
     applySearch();
 

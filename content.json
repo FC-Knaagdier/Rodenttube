@@ -3,7 +3,17 @@
     "logo": "images/fc knaagdier logo.jpg",
     "backgroundImage": "images/wood.jpg"
   },
-  "videos": [
+  "muziek": [
+    {
+      "title": "Ik wens je veel beukennoten",
+      "src": "audio/Ik wens je veel beukennoten.mp3",
+      "poster": "images/beukennoot.jpg"
+    },
+     {
+      "title": "Het laatste knaagdier",
+      "src": "audio/Het laatste knaagdier.mp3",
+      "poster": "images/elon gaat naar mars.jpg"
+    },
       {
       "title": "Hout en Beukennoten",
       "src": "audio/Hout en Beukennoten.mp3",
