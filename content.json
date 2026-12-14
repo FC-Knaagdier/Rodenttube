@@ -4,6 +4,11 @@
     "backgroundImage": "images/wood.jpg"
   },
   "muziek": [
+     {
+      "title": "Waar zijn die knaagdieren",
+      "src": "audio/Waar zijn die knaagdieren.mp3",
+      "poster": "images/knaagdieren.png"
+    },
     {
       "title": "Ik wens je veel beukennoten",
       "src": "audio/Ik wens je veel beukennoten.mp3",
