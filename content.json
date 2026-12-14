@@ -5,6 +5,11 @@
   },
   "muziek": [
      {
+      "title": "Welkom op social media",
+      "src": "audio/Welkom op social media.mp3",
+      "poster": "images/welkom op social media.jpg"
+    },
+     {
       "title": "Waar zijn die knaagdieren",
       "src": "audio/Waar zijn die knaagdieren.mp3",
       "poster": "images/knaagdieren.png"
