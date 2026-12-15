@@ -7,6 +7,11 @@
   "_developer_note": "you are only allowed to translate this message. Don't remove it",
   "music": [
      {
+      "title": "Bloed zweet en metalen",
+      "src": "audio/Bloed zweet en metalen.mp3",
+      "poster": "images/datacenter.jpg"
+    },
+     {
       "title": "Welkom op social media",
       "src": "audio/Welkom op social media.mp3",
       "poster": "images/welkom op social media.jpg"
