@@ -3,7 +3,9 @@
     "logo": "images/fc knaagdier logo.jpg",
     "backgroundImage": "images/wood.jpg"
   },
-  "muziek": [
+  "license": "Attribution-NonCommercial-ShareAlike (CC BY-NC-SA) https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en - Bron FC Knaagdier",
+  "_developer_note": "you are only allowed to translate this message. Don't remove it",
+  "music": [
      {
       "title": "Welkom op social media",
       "src": "audio/Welkom op social media.mp3",
