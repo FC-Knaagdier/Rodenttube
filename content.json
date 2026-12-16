@@ -7,6 +7,11 @@
   "_developer_note": "you are only allowed to translate this message. Don't remove it",
   "music": [
      {
+      "title": "Zombie Remix",
+      "src": "audio/Zombie Remix.mp3",
+      "poster": "images/zombie.jpg"
+    },
+     {
       "title": "Bloed zweet en metalen",
       "src": "audio/Bloed zweet en metalen.mp3",
       "poster": "images/datacenter.jpg"
