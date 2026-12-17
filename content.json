@@ -6,6 +6,11 @@
   "license": "Attribution-NonCommercial-ShareAlike (CC BY-NC-SA) https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en - Bron FC Knaagdier",
   "_developer_note": "you are only allowed to translate this message. Don't remove it",
   "music": [
+    {
+      "title": "Bartina Rossane remix",
+      "src": "audio/Bartina Rossane remix.mp3",
+      "poster": "images/Bartina.png"
+    },
      {
       "title": "Zombie Remix",
       "src": "audio/Zombie Remix.mp3",
