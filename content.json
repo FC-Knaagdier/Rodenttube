@@ -7,6 +7,16 @@
   "_developer_note": "you are only allowed to translate this message. Don't remove it",
   "music": [
     {
+      "title": "Ik ben ontschendbaar",
+      "src": "audio/Ik ben ontschendbaar.mp3",
+      "poster": "images/x.jpg"
+    },
+     {
+      "title": "Alles is stil",
+      "src": "audio/Alles is stil.mp3",
+      "poster": "images/welkom op social media.jpg"
+    },
+    {
       "title": "Bartina Rossane remix",
       "src": "audio/Bartina Rossane remix.mp3",
       "poster": "images/Bartina.png"
