@@ -831,6 +831,7 @@ searchInput.addEventListener('input', applySearch);
 searchInput.addEventListener('keyup', applySearch);
 // pijl omlaag springt van de zoekbalk naar de resultaten
 searchInput.addEventListener('keydown', (e) => {
+  if (document.body.classList.contains('ag-open')) return;
   if (e.key === 'ArrowDown' && state.visibleIndexes.length) {
     e.preventDefault();
     updateFocus();
@@ -839,6 +840,9 @@ searchInput.addEventListener('keydown', (e) => {
 
 /* ===== keyboard navigation (arrows + Enter/Space) ===== */
 document.addEventListener('keydown', (e) => {
+  // Geen navigatie terwijl age-gate open is
+  if (document.body.classList.contains('ag-open')) return;
+
   const visible = state.visibleIndexes;
   if (!visible.length) return;
 
