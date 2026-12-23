@@ -254,6 +254,23 @@
 </head>
 
 <body>
+  <!-- Age-gate modal -->
+  <div id="ag-overlay" class="ag-overlay">
+    <div id="ag-panel" class="ag-panel">
+      <h1 style="margin-top: 0; color: #000;">RodentTube</h1>
+      <p style="margin: 0.5rem 0 1rem; color: #000; font-size: 0.95rem;">
+        Deze website bevat <strong>satire</strong> die voor jonge kinderen moeilijk te begrijpen kan zijn.
+      </p>
+      <p style="margin: 0.5rem 0 1.5rem; color: #000; font-weight: 600; font-size: 1.3rem;">
+        Bent je 9 jaar of ouder?
+      </p>
+      <div class="ag-actions">
+        <button id="ag-deny" style="background: #f5f5f5; color: #111;">Nee, naar Rodenttube Kids</button>
+        <button id="ag-accept" class="ag-accept" style="background: #f5f5f5; color: black;">Ja, ik ben 9+</button>
+      </div>
+    </div>
+  </div>
+
   <header id="site-header"></header>
   <p class="license">Dit project valt onder de Attribution-NonCommercial-ShareAlike (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">CC BY-NC-SA</a>) licensie - Bron FC Knaagdier.</p>
 
@@ -1153,12 +1170,12 @@ function trapFocus(e) {
     document.body.classList.remove('ag-open');
 
     try {
-      const firstVideo = document.querySelector('audio, video, iframe');
-      if (firstVideo) {
-        try { firstVideo.setAttribute('tabindex', '0'); } catch (e) {}
-        try { firstVideo.focus(); } catch (e) {}
-      } else if (lastActive && typeof lastActive.focus === 'function') {
-        lastActive.focus();
+      const firstWrapper = document.querySelector('.video-wrapper');
+      if (firstWrapper) {
+        try { firstWrapper.focus(); } catch (e) {}
+      } else {
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.focus();
       }
     } catch (e) {}
 
