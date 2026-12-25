@@ -7,6 +7,11 @@
   "_developer_note": "you are only allowed to translate this message. Don't remove it",
   "music": [
      {
+      "title": "Het leven is te kort om Robot te blijven",
+      "src": "audio/Het leven is te kort om Robot te blijven.mp3",
+      "poster": "images/robot.png"
+    },
+     {
       "title": "O lala gasprijs remix",
       "src": "audio/O lala gasprijs remix.mp3",
       "poster": "images/gas.jpg"
