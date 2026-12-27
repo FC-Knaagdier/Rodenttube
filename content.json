@@ -6,6 +6,11 @@
   "license": "Attribution-NonCommercial-ShareAlike (CC BY-NC-SA) https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en - Bron FC Knaagdier",
   "_developer_note": "you are only allowed to translate this message. Don't remove it",
   "music": [
+      {
+      "title": "GTA 6 spelers voor schut zetten",
+      "src": "audio/GTA 6 spelers voor schut zetten.mp3",
+      "poster": "images/auto.jpg"
+    },
        {
       "title": "We bouwen kastelen op het strand",
       "src": "audio/We bouwen kastelen op het strand.mp3",
