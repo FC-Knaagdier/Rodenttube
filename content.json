@@ -6,6 +6,16 @@
   "license": "Attribution-NonCommercial-ShareAlike (CC BY-NC-SA) https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en - Bron FC Knaagdier",
   "_developer_note": "you are only allowed to translate this message. Don't remove it",
   "music": [
+       {
+      "title": "We bouwen kastelen op het strand",
+      "src": "audio/We bouwen kastelen op het strand.mp3",
+      "poster": "images/zandkasteel.png"
+    },
+      {
+      "title": "Beverwijk Tonight",
+      "src": "audio/Beverwijk Tonight.mp3",
+      "poster": "images/forest.jpg"
+    },
       {
       "title": "99 beukennoten",
       "src": "audio/99 beukennoten.mp3",
