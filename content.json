@@ -6,6 +6,12 @@
   "license": "Attribution-NonCommercial-ShareAlike (CC BY-NC-SA) https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en - Bron FC Knaagdier",
   "_developer_note": "you are only allowed to translate this message. Don't remove it",
   "music": [
+     {
+      "title": "Ik knaag hout maar geen sla",
+      "src": "audio/Ik knaag hout maar geen sla.mp3",
+      "poster": "images/wood.jpg"
+    },
+
       {
       "title": "GTA 6 spelers voor schut zetten",
       "src": "audio/GTA 6 spelers voor schut zetten.mp3",
