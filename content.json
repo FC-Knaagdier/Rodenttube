@@ -5,6 +5,13 @@
   },
   "license": "Attribution-NonCommercial-ShareAlike (CC BY-NC-SA) https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en - Bron FC Knaagdier",
   "_developer_note": "you are only allowed to translate this message. Don't remove it",
+  "ageGate": {
+    "title": "RodentTube",
+    "message": "Deze website bevat <strong>satire</strong> die voor jonge kinderen moeilijk te begrijpen kan zijn.",
+    "question": "Ben je 9 jaar of ouder?",
+    "deny": "Nee, naar Rodenttube Kids",
+    "accept": "Ja, ik ben 9+"
+  },
   "music": [
      {
       "title": "Ik knaag hout maar geen sla",
