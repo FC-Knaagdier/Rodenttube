@@ -217,11 +217,11 @@
 
   #btn-play svg[hidden]{display:none}
 
-  /* ---- kijkpagina op laptop en tv ---- */
+  /* ---- kijkpagina op tablet, laptop en tv ---- */
   #watch-poster{display:none; width:100%; padding:0; border:0; background:#000; overflow:hidden;
     border-radius:var(--radius); box-shadow:var(--shadow)}
   #watch-poster img{display:block; width:100%; height:calc(100vh - 270px); min-height:260px; object-fit:contain}
-  @media (min-width:900px){
+  @media (min-width:900px), (min-width:641px) and (min-height:600px){
     .wrap{max-width:1600px; padding-left:24px; padding-right:24px}
     #player .inner{max-width:none}
     #grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -522,7 +522,7 @@ function setCurrent(i, autoplay, seekTo){
   store.set('last', {src:t.src, time:seekTo||0});
   if (autoplay) audio.play().catch(()=>toast('Afspelen geblokkeerd — druk op play.'));
 }
-const docked = () => document.body.classList.contains('watching') && matchMedia('(min-width:900px)').matches;
+const docked = () => document.body.classList.contains('watching') && matchMedia('(min-width:900px), (min-width:641px) and (min-height:600px)').matches;
 function showWatch(){
   if (!docked()) return;
   window.scrollTo(0,0);
