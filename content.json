@@ -4,8 +4,6 @@
     "backgroundImage": "images/wood.jpg"
   },
   "license": "Attribution-NonCommercial-ShareAlike (CC BY-NC-SA) https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en - Bron FC Knaagdier",
-  "_developer_note": "you are only allowed to translate this message. Don't remove it",
-  "editCode": "Code bewerken. Klik hier. https://github.com/FC-Knaagdier/Rodenttube",
   "ageGate": {
     "title": "RodentTube",
     "message": "Deze website bevat <strong>satire</strong> die voor jonge kinderen moeilijk te begrijpen kan zijn.",
@@ -15,115 +13,130 @@
   },
   "music": [
     {
-      "title": "Like a Beaver",
-      "src": "audio/Like a beaver.mp3",
-      "poster": "images/wood.jpg"
-    },
-     {
       "title": "Ik knaag hout maar geen sla",
       "src": "audio/Ik knaag hout maar geen sla.mp3",
-      "poster": "images/wood.jpg"
+      "poster": "images/wood.jpg",
+      "artist": "FC Knaagdier"
     },
-
-      {
+    {
       "title": "GTA 6 spelers voor schut zetten",
       "src": "audio/GTA 6 spelers voor schut zetten.mp3",
-      "poster": "images/auto.jpg"
+      "poster": "images/auto.jpg",
+      "artist": "FC Knaagdier"
     },
-       {
+    {
       "title": "We bouwen kastelen op het strand",
       "src": "audio/We bouwen kastelen op het strand.mp3",
-      "poster": "images/zandkasteel.png"
+      "poster": "images/zandkasteel.png",
+      "artist": "FC Knaagdier"
     },
-      {
+    {
       "title": "Beverwijk Tonight",
       "src": "audio/Beverwijk Tonight.mp3",
-      "poster": "images/forest.jpg"
+      "poster": "images/forest.jpg",
+      "artist": "FC Knaagdier"
     },
-      {
+    {
       "title": "99 beukennoten",
       "src": "audio/99 beukennoten.mp3",
-      "poster": "images/beukennoot.jpg"
+      "poster": "images/beukennoot.jpg",
+      "artist": "FC Knaagdier"
     },
-     {
+    {
       "title": "Het leven is te kort om Robot te blijven",
       "src": "audio/Het leven is te kort om Robot te blijven.mp3",
-      "poster": "images/robot.png"
+      "poster": "images/robot.png",
+      "artist": "FC Knaagdier"
     },
-     {
+    {
       "title": "O lala gasprijs remix",
       "src": "audio/O lala gasprijs remix.mp3",
-      "poster": "images/gas.jpg"
+      "poster": "images/gas.jpg",
+      "artist": "FC Knaagdier"
     },
-      {
+    {
       "title": "Ik heb een vriend parodie",
       "src": "audio/Ik heb een vriend parodie.mp3",
-      "poster": "images/Bart the beaver.png"
+      "poster": "images/Bart the beaver.png",
+      "artist": "FC Knaagdier"
     },
     {
       "title": "Ik ben ontschendbaar",
       "src": "audio/Ik ben ontschendbaar.mp3",
-      "poster": "images/x.jpg"
+      "poster": "images/x.jpg",
+      "artist": "FC Knaagdier"
     },
-     {
+    {
       "title": "Alles is stil",
       "src": "audio/Alles is stil.mp3",
-      "poster": "images/welkom op social media.jpg"
+      "poster": "images/welkom op social media.jpg",
+      "artist": "FC Knaagdier"
     },
     {
       "title": "Bartina Rossane remix",
       "src": "audio/Bartina Rossane remix.mp3",
-      "poster": "images/Bartina.png"
+      "poster": "images/Bartina.png",
+      "artist": "FC Knaagdier"
     },
-     {
+    {
       "title": "Zombie Remix",
       "src": "audio/Zombie Remix.mp3",
-      "poster": "images/zombie.jpg"
+      "poster": "images/zombie.jpg",
+      "artist": "FC Knaagdier"
     },
-     {
+    {
       "title": "Bloed zweet en metalen",
       "src": "audio/Bloed zweet en metalen.mp3",
-      "poster": "images/datacenter.jpg"
+      "poster": "images/datacenter.jpg",
+      "artist": "FC Knaagdier"
     },
-     {
+    {
       "title": "Welkom op social media",
       "src": "audio/Welkom op social media.mp3",
-      "poster": "images/welkom op social media.jpg"
+      "poster": "images/welkom op social media.jpg",
+      "artist": "FC Knaagdier"
     },
-     {
+    {
       "title": "Waar zijn die knaagdieren",
       "src": "audio/Waar zijn die knaagdieren.mp3",
-      "poster": "images/knaagdieren.png"
+      "poster": "images/knaagdieren.png",
+      "artist": "FC Knaagdier"
     },
     {
       "title": "Ik wens je veel beukennoten",
       "src": "audio/Ik wens je veel beukennoten.mp3",
-      "poster": "images/beukennoot.jpg"
+      "poster": "images/beukennoot.jpg",
+      "artist": "FC Knaagdier"
     },
-     {
+    {
       "title": "Het laatste knaagdier",
       "src": "audio/Het laatste knaagdier.mp3",
-      "poster": "images/elon gaat naar mars.jpg"
+      "poster": "images/elon gaat naar mars.jpg",
+      "artist": "FC Knaagdier"
     },
-      {
+    {
       "title": "Hout en Beukennoten",
       "src": "audio/Hout en Beukennoten.mp3",
-      "poster": "images/Hout en Beukennoten.jpg"
+      "poster": "images/Hout en Beukennoten.jpg",
+      "artist": "FC Knaagdier"
     },
     {
       "title": "Trumps Droom",
       "src": "audio/Trumps Droom.mp3",
-      "poster": "images/bever trump.png"
+      "poster": "images/bever trump.png",
+      "artist": "FC Knaagdier"
     },
     {
       "title": "Mijn omas videobandenspeler",
       "src": "audio/mijn omas videobandenspeler.mp3",
-      "poster": "images/videobandenspeler.jpg"
+      "poster": "images/videobandenspeler.jpg",
+      "artist": "FC Knaagdier"
     },
     {
       "title": "10.000 beukennoten",
       "src": "audio/10.000 beukennoten.mp3",
-      "poster": "images/beukennoot.jpg"
+      "poster": "images/beukennoot.jpg",
+      "artist": "FC Knaagdier"
     }
   ]
 }
