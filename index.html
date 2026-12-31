@@ -684,26 +684,10 @@ function skip(dir, held){
   e.preventDefault(); skip(e.key === 'ArrowLeft' ? -1 : 1, e.repeat);
 }));
 $('speed').addEventListener('change', e => { audio.playbackRate = Number(e.target.value); });
-$('speed').addEventListener('keydown', e => {
-  const opts = Array.from(e.target.options).map(o => Number(o.value));
-  const idx = opts.indexOf(audio.playbackRate);
-  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') e.target.value = opts[Math.min(opts.length-1, idx+1)];
-  else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') e.target.value = opts[Math.max(0, idx-1)];
-  else return;
-  e.target.dispatchEvent(new Event('change'));
-});
 $('sleep').addEventListener('change', e => {
   const min = Number(e.target.value);
   state.sleepUntil = min ? Date.now()+min*60000 : 0;
   toast(min ? 'Slaaptimer: pauzeert over '+min+' minuten' : 'Slaaptimer uit');
-});
-$('sleep').addEventListener('keydown', e => {
-  const opts = Array.from(e.target.options).map(o => Number(o.value));
-  const idx = opts.indexOf(Number(e.target.value));
-  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') e.target.value = opts[Math.min(opts.length-1, idx+1)];
-  else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') e.target.value = opts[Math.max(0, idx-1)];
-  else return;
-  e.target.dispatchEvent(new Event('change'));
 });
 setInterval(() => {
   if (!state.sleepUntil){ $('sleep-label').textContent=''; return; }
@@ -920,8 +904,10 @@ document.addEventListener('keydown', e => {
     e.preventDefault(); moveFocus(e.key); return;
   }
   // sommige TV-browsers openen een keuzelijst niet vanzelf met OK
-  if (e.key === 'Enter' && el.tagName === 'SELECT' && el.showPicker){
-    e.preventDefault(); el.showPicker(); return;
+  if (e.key === 'Enter' && el.tagName === 'SELECT'){
+    e.preventDefault();
+    if (el.showPicker) el.showPicker(); else pressA();
+    return;
   }
   const typing = el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA';
   if (typing) return;
