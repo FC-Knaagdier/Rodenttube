@@ -1,0 +1,50 @@
+Rodenttube — Licentie in gewone taal
+Dit is de licentie voor Rodenttube. Hier staat wat je mag doen met de code en de bestanden, en wat niet mag. Lees dit goed. Als je de code gebruikt, ga je akkoord met deze regels. Ben je het er niet mee eens? Gebruik de code dan niet.
+
+1. Wat bedoelen we?
+Het Werk — de code en de bestanden van dit project, ook de nieuwere versies.
+Een Bewerking — als je iets in de code verandert, er iets bij maakt of er iets van maakt dat vooral op deze code lijkt.
+Verspreiden — als je het Werk aan anderen geeft of laat gebruiken: op je website zetten, laten downloaden, publiceren, of als dienst aanbieden.
+Commercieel gebruik — als je er geld mee wilt verdienen. Bijvoorbeeld: de code verkopen, verhuren, in een betaald product of een betaalde dienst stoppen, of bezoekers ermee naar een webwinkel of betaalpagina sturen.
+
+2. Wat mag je doen?
+Je mag het Werk gebruiken, kopiëren, veranderen en aan anderen geven. Dat mag overal in de wereld, en je hoeft er niets voor te betalen.
+Je mag het Werk ook op een website zetten of als dienst aanbieden. Maar alleen als je er geen geld mee verdient.
+Alle rechten die hier niet staan, blijven bij de maker. Je mag de naam of het logo van de maker niet zomaar gebruiken, behalve om te vertellen waar de code vandaan komt (dat staat in artikel 3).
+
+3. Wat moet je doen als je de code gebruikt?
+3.1 Noem de maker. Zeg altijd dat de code van FC Knaagdier komt. Zet erbij hoe het project heet en dat deze licentie geldt. Doe dat op een manier die past bij waar je de code gebruikt.
+3.2 Dezelfde regels doorgeven. Geef je een aangepaste versie weg of bied je die als dienst aan, doe dat dan onder deze zelfde licentie. Of onder een licentie die de maker schriftelijk even streng vindt.
+3.3 Geen extra regels toevoegen. Je mag geen extra voorwaarden of technische blokkades toevoegen die anderen minder rechten geven dan deze licentie.
+3.4 Niets weghalen. Laat deze licentie en de naam van de maker staan waar ze staan.
+
+4. Geld verdienen mag niet
+Je mag met het Werk geen geld verdienen. Deze licentie geeft daarvoor geen toestemming. Ook niet als je het vraagt: onder deze licentie antwoordt de maker daarop met nee.
+Geld verdienen is bijvoorbeeld: het Werk gebruiken op een pagina die mensen doorstuurt naar een webwinkel, een betaalpagina of een plek waar iets te koop is.
+
+5. Wat mag nooit?
+Dit mag niet, ook als je er geen geld mee verdient:
+5.1 Seks. Niet gebruiken bij porno of seksueel expliciete inhoud. Niet gebruiken bij het verkopen van seksuele diensten. Dit maakt niet uit of het legaal is: het mag niet.
+5.2 Geweld en gevaar. Niet gebruiken om mensen aan te zetten tot geweld, zelfdoding of terrorisme. Niet gebruiken om wapens, explosieven of drugs te maken.
+5.3 Leugens over gezondheid en verkiezingen. Niet gebruiken om bewust onjuiste verhalen te verspreiden over gezondheid, medicijnen, vaccins of verkiezingen. Niet gebruiken om producten aan te prijzen met de belofte dat ze ziektes voorkomen of genezen.
+5.4 Haat en pesten. Niet gebruiken om haat of discriminatie aan te wakkeren, om mensen te bedreigen, lastig te vallen of bang te maken, of om de persoonlijke gegevens van iemand anders zomaar openbaar te maken.
+5.5 Bedriegen. Niet gebruiken om mensen voor de gek te houden om geld, of om te doen alsof je een ander project, merk of persoon bent.
+5.6 Rechten van anderen. Niet gebruiken als je daarmee de rechten van iemand anders schendt, zoals auteursrecht, merkrecht of portretrecht.
+Politiek mag wel. Deze licentie verbiedt niet dat je het Werk gebruikt voor een politieke partij, een campagne of een maatschappelijke mening als je, je maar aan de regels houdt.
+
+6. Wat gebeurt er als je je niet aan de regels houdt?
+Als je een regel in deze licentie breekt, stopt je toestemming meteen. Je moet je website of dienst dan direct offline halen en stoppen met het gebruik van het Werk. Je mag het Werk ook niet opnieuw online zetten of aanbieden, en geen nieuwe site of dienst beginnen die op dit Werk is gebouwd. Dat geldt voor alle versies van het Werk, ook oudere.
+Er is geen hersteltermijn. De fout weghalen nadat de maker heeft gezegd dat het moet stoppen, maakt je toestemming niet vanzelf weer geldig.
+De maker mag je wel toestemming geven om het Werk weer te gebruiken.  Houd je je daarna opnieuw niet aan de regels, dan stopt je toestemming weer en moet je website of dienst opnieuw offline. De maker hoeft dan niet weer overleg te voeren.
+Als je het Werk blijft plaatsen terwijl je weet dat je dat niet mag, en de maker heeft je site al meerdere keren laten verwijderen, dan kan de maker een schadevergoeding van je vragen of naar de rechter stappen. Je bent dan ook verantwoordelijk voor de kosten die de maker moet maken om je site te laten verwijderen.
+De regels over de naam van de maker (3.1), de verboden dingen (5), de garantie (7) en het recht (8) blijven gelden, ook als je toestemming stopt.
+
+7. Garantie is er niet
+Je bent zelf verantwoordelijk dat je je aan de wet houdt als je het Werk gebruikt. 
+
+8. Tot slot
+Op deze licentie is Nederlands recht van toepassing.
+De maker mag later een nieuwe versie van deze licentie maken. Die nieuwe versie geldt voor nieuwe versies van het project. Heb je het Werk al onder een oude versie gekregen, dan gebruik je die versie onder de oude regels.
+De maker moet zich ook aan de licentie houden.
+
+Deze tekst is in gewone taal geschreven zodat iedereen hem kan lezen. Een rechter kan eenvoudige bewoordingen anders uitleggen dan precieze juridische taal. Willen jij of je vriend de licentie echt gebruiken om iemand aan te spreken, laat de tekst dan een keer nakijken door een jurist — vooral artikel 4 en 5.
