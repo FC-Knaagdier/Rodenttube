@@ -6,12 +6,17 @@ Met deze code kan je je muziek op een eigen website laten horen en omzetten in e
 ## Wat kan RodentTube?
 
 - **Direct streamen** — nummers starten meteen, zonder eerst te downloaden.
-- **Echte playerbalk** onderaan: vorige/volgende, zoeken in het nummer (seek), volume,
-  afspeelsnelheid, slaaptimer, downloadknop en deel-link per nummer (`?nummer=...`).
+- **Echte playerbalk** onderaan: vorige/volgende, zoeken in het nummer (seek),
+  downloadknop en de knop **Delen** met een link per nummer (`?nummer=...`).
+- **Meezingtempo** — één knop die wisselt tussen langzaam (0,75×), gemiddeld (1×) en snel (1,25×).
+- **Volume maximaal 70%** — zonder volumeregelaar; zachter kan via het apparaat zelf.
+  Let op: iPhone en iPad negeren deze begrenzing.
 - **Shuffle en herhalen** (uit / hele lijst / één nummer), met vorige-knop die je
   shuffle-geschiedenis onthoudt.
 - **Favorieten en laatst afgespeeld** — bewaard in je browser (localStorage), geen account nodig.
-- **Zoeken en sorteren** op titel, plus filters: Alle / Favorieten / Laatst afgespeeld.
+- **Zoeken en sorteren** op titel, plus filters: Alle / Favorieten / Laatst afgespeeld /
+  Meest bekeken (geteld per apparaat, niet gedeeld tussen bezoekers).
+- **Meest gespeeld** — het tabblad Meest bekeken toont je zes meest gespeelde nummers (zonder tellers in beeld).
 - **Verder luisteren waar je was** — laatste nummer en positie worden onthouden.
 - **Media Session** — bediening via lockscreen, koptelefoon en TV.
 - **Toetsenbord & afstandsbediening** — pijltjes door de kaarten, Enter = spelen,
