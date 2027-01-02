@@ -12,6 +12,11 @@
     "accept": "Ja, ik ben 9+"
   },
   "music": [
+     {
+      "title": "Waar zijn die murmeltiers heen",
+      "src": "audio/Waar zijn die Murmeltiers.mp3",
+      "poster": "images/murmeltiers in de polonase.jpg"
+    },
     {
       "title": "Ik knaag hout maar geen sla",
       "src": "audio/Ik knaag hout maar geen sla.mp3",
