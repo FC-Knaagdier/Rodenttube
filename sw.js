@@ -1,7 +1,7 @@
 'use strict';
 /* RodentTube service worker: app-shell + afbeeldingen offline,
    content.json altijd vers proberen, audio streamt direct (geen cache). */
-const CACHE = 'rodenttube-v2';
+const CACHE = 'rodenttube-v3';
 const SHELL = ['./', 'index.html', 'manifest.json', 'favicon.ico',
   'images/icon.png', 'images/icon-192.png', 'images/icon-512.png'];
 

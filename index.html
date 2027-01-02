@@ -72,6 +72,17 @@
   .hint{color:var(--muted); text-align:center; margin:26px 0; font-size:1.1rem}
   .error{color:#ff8a8a; text-align:center; font-weight:700; margin:26px 0}
 
+  #most-played{margin-top:20px}
+  #most-played h2{margin:0 0 8px; font-size:1.2rem; text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  #most-played-list{display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (min-width:900px){ #most-played-list{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  #most-played button{display:flex; align-items:center; gap:12px; padding:8px 12px; text-align:left;
+    border:2px solid var(--border); border-radius:12px; background:var(--panel2); color:var(--text)}
+  #most-played button:hover{border-color:var(--accent-dim)}
+  #most-played img{width:56px; height:56px; flex:none; object-fit:cover; border-radius:8px}
+  #most-played b{display:block; line-height:1.3; min-width:0; overflow-wrap:anywhere}
+  @media (max-width:640px){ #most-played button{gap:8px; padding:6px; font-size:.85rem} #most-played img{width:40px; height:40px} }
+
   #grid{display:grid; gap:18px; margin-top:20px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
   .card{background:var(--panel); border:2px solid var(--border); border-radius:var(--radius);
     overflow:hidden; box-shadow:var(--shadow); transition:transform .15s,border-color .15s; position:relative}
@@ -129,8 +140,8 @@
   input[type=range]::-moz-range-thumb{width:16px; height:16px; border-radius:50%; background:#fff; border:3px solid var(--accent-dim)}
   #seek{flex:1}
   .extras{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
-  .extras select{padding:8px; font-size:.9rem}
-  #sleep-label{color:var(--accent); font-size:.85rem; font-weight:700}
+  .extras .btn{height:46px; padding:0 16px; border-radius:999px; justify-content:center}
+  #btn-tempo{min-width:15em}
 
   #toast{position:fixed; left:50%; bottom:150px; transform:translateX(-50%) translateY(20px); z-index:40;
     background:#000; color:var(--accent); border:1px solid var(--accent-dim); border-radius:12px;
@@ -167,7 +178,8 @@
   .toolbar{border-bottom:3px solid #9a6530}
   .license{color:#d9ff8a}
   @media (max-width:640px){
-    .wrap{padding-bottom:calc(240px + env(safe-area-inset-bottom))}
+    .wrap{padding-bottom:calc(270px + env(safe-area-inset-bottom))}
+    #player .extras .btn{height:42px}
     .toolbar{margin-top:8px; padding-top:6px; padding-bottom:6px}
     .toolbar-row{gap:6px}
     .search input{padding:6px 10px 6px 38px; font-size:1rem}
@@ -185,9 +197,8 @@
     #player .cbtn svg{width:22px; height:22px}
     #player #btn-play{width:60px; height:60px}
     #player #btn-play svg{width:29px; height:29px}
-    #player .extras select{padding:8px}
     #player .seekrow{font-size:.95rem}
-    #toast{bottom:250px}
+    #toast{bottom:280px}
     header img.logo{width:110px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -240,7 +251,6 @@
     <div class="stats" aria-label="Statistieken">
       <div class="stat"><b id="stat-tracks">–</b><span>nummers</span></div>
       <div class="stat"><b id="stat-favs">0</b><span>favorieten</span></div>
-      <div class="stat"><b id="stat-played">0</b><span>afgespeeld</span></div>
     </div>
   </header>
 
@@ -276,21 +286,14 @@
       <button class="cbtn" id="btn-fav" type="button" aria-pressed="false" aria-label="Favoriet aan/uit" title="Favoriet (F)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>
       </button>
-      <button class="cbtn" id="btn-share" type="button" aria-label="Deel dit nummer" title="Deel link (C)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>
+      <button class="btn" id="btn-share" type="button" title="Deel link (C)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>
+        Delen
       </button>
       <a class="cbtn" id="btn-download" href="#" download aria-label="Download dit nummer" title="Download MP3 (D)" style="text-decoration:none">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
       </a>
-      <select id="speed" aria-label="Afspeelsnelheid" title="Snelheid">
-        <option value="0.75">0,75×</option><option value="1" selected>1×</option>
-        <option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option>
-      </select>
-      <select id="sleep" aria-label="Slaaptimer" title="Slaaptimer">
-        <option value="0">Slaap uit</option><option value="15">15 min</option>
-        <option value="30">30 min</option><option value="60">60 min</option>
-      </select>
-      <span id="sleep-label" aria-live="polite"></span>
+      <button class="btn" id="btn-tempo" type="button">Meezingtempo: gemiddeld</button>
     </div>
     <div class="seekrow">
       <span id="time-cur">0:00</span>
@@ -325,11 +328,16 @@
       <button class="chip" data-filter="all" aria-pressed="true" type="button">Alle nummers</button>
       <button class="chip" data-filter="fav" aria-pressed="false" type="button">Favorieten</button>
       <button class="chip" data-filter="recent" aria-pressed="false" type="button">Laatst afgespeeld</button>
+      <button class="chip" data-filter="top" aria-pressed="false" type="button">Meest bekeken</button>
     </div>
   </div>
 
   <main>
     <p id="status" class="hint">Inhoud laden…</p>
+    <section id="most-played" aria-labelledby="most-played-title" hidden>
+      <h2 id="most-played-title">Meest gespeeld</h2>
+      <div id="most-played-list"></div>
+    </section>
     <div id="grid" aria-live="polite"></div>
     <p id="no-results" class="hint" hidden>Geen nummers gevonden. Probeer een andere zoekterm of filter.</p>
   </main>
@@ -344,6 +352,7 @@
    Data komt uit content.json; favorieten/voorkeuren blijven lokaal (localStorage). */
 const $ = id => document.getElementById(id);
 const audio = $('audio');
+audio.volume = 0.7; // maximaal volume; iOS negeert dit
 const store = {
   get(k, d){ try{ const v = localStorage.getItem('rodenttube:'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
   set(k, v){ try{ localStorage.setItem('rodenttube:'+k, JSON.stringify(v)); }catch(e){} }
@@ -354,8 +363,8 @@ const state = {
   repeat: store.get('repeat', 'off'),           // off | all | one
   favorites: new Set(store.get('favorites', [])),
   recent: store.get('recent', []),
-  played: store.get('played', 0),
-  history: [], sleepUntil: 0, seeking: false
+  plays: store.get('plays', {}),                // aantal keer per nummer, alleen dit apparaat
+  history: [], seeking: false
 };
 const slug = t => (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -413,7 +422,6 @@ async function loadContent(){
 
 function updateStats(){
   $('stat-favs').textContent = state.favorites.size;
-  $('stat-played').textContent = state.played;
 }
 
 /* ---------- grid ---------- */
@@ -421,18 +429,40 @@ function heartSvg(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="curren
 
 function applyView(){
   const q = norm($('search-input').value.trim());
+  const byPlays = (a,b) => state.plays[b.src]-state.plays[a.src];
+  const isTop = state.filter === 'top';
+  const top = isTop ? state.tracks.filter(t => state.plays[t.src]).sort(byPlays).slice(0,6) : [];
   let list = state.tracks.filter(t => {
     if (state.filter === 'fav' && !state.favorites.has(t.src)) return false;
     if (state.filter === 'recent' && state.recent.indexOf(t.src) === -1) return false;
+    if (isTop && !top.includes(t)) return false;
     return !q || norm(t.title+' '+t.artist).indexOf(q) !== -1;
   });
   if (state.filter === 'recent') list.sort((a,b)=>state.recent.indexOf(a.src)-state.recent.indexOf(b.src));
+  if (isTop) list.sort(byPlays);
   if (state.sort === 'az') list = list.slice().sort((a,b)=>a.title.localeCompare(b.title,'nl'));
   if (state.sort === 'za') list = list.slice().sort((a,b)=>b.title.localeCompare(a.title,'nl'));
   state.view = list.map(t=>t.index);
-  renderGrid(list);
+  renderGrid(isTop ? [] : list);
+  renderMostPlayed(isTop ? list : []);
   $('no-results').hidden = list.length > 0;
   $('status').hidden = true;
+}
+
+function renderMostPlayed(list){
+  $('most-played').hidden = !list.length;
+  const box = $('most-played-list');
+  const focused = box.contains(document.activeElement) ? document.activeElement.dataset.index : null;
+  box.innerHTML = '';
+  list.forEach(t => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.dataset.index = t.index;
+    btn.innerHTML = '<img alt="" src="'+t.poster+'"><b></b>';
+    btn.querySelector('b').textContent = t.title;
+    btn.addEventListener('click', () => toggleTrack(t.index));
+    box.appendChild(btn);
+    if (focused === btn.dataset.index) btn.focus({preventScroll:true});
+  });
 }
 
 function renderGrid(list){
@@ -645,18 +675,16 @@ seek.addEventListener('keydown', e => {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
   e.preventDefault(); skip(e.key === 'ArrowLeft' ? -1 : 1, e.repeat);
 });
-$('speed').addEventListener('change', e => { audio.playbackRate = Number(e.target.value); });
-$('sleep').addEventListener('change', e => {
-  const min = Number(e.target.value);
-  state.sleepUntil = min ? Date.now()+min*60000 : 0;
-  toast(min ? 'Slaaptimer: pauzeert over '+min+' minuten' : 'Slaaptimer uit');
+const TEMPOS = [['langzaam', 0.75], ['gemiddeld', 1], ['snel', 1.25]];
+let tempo = 1;
+$('btn-tempo').addEventListener('click', () => {
+  tempo = (tempo+1) % TEMPOS.length;
+  const [name, rate] = TEMPOS[tempo];
+  // defaultPlaybackRate: anders springt het tempo bij een nieuw nummer terug
+  audio.defaultPlaybackRate = audio.playbackRate = rate;
+  $('btn-tempo').textContent = 'Meezingtempo: '+name;
+  toast('Meezingtempo: '+name);
 });
-setInterval(() => {
-  if (!state.sleepUntil){ $('sleep-label').textContent=''; return; }
-  const left = state.sleepUntil - Date.now();
-  if (left <= 0){ state.sleepUntil = 0; $('sleep').value = '0'; audio.pause(); toast('Slaaptimer: gepauzeerd. Welterusten!'); }
-  else $('sleep-label').textContent = 'Slaap '+fmt(left/1000);
-}, 1000);
 
 let lastSave = 0;
 audio.addEventListener('timeupdate', () => {
@@ -673,13 +701,17 @@ audio.addEventListener('timeupdate', () => {
   }
 });
 audio.addEventListener('loadedmetadata', () => { $('time-dur').textContent = fmt(audio.duration); });
+let countedSrc = null; // pauzeren en hervatten telt niet als nog een keer
+audio.addEventListener('ended', () => { countedSrc = null; });
 audio.addEventListener('play', () => {
   $('icon-play').toggleAttribute('hidden', true); $('icon-pause').toggleAttribute('hidden', false); refreshCards();
   const t = state.tracks[state.current];
-  if (t && audio.currentTime < 2){
-    state.played++; store.set('played', state.played); updateStats();
+  if (t && audio.currentTime < 2 && countedSrc !== t.src){
+    countedSrc = t.src;
+    state.plays[t.src] = (state.plays[t.src]||0) + 1; store.set('plays', state.plays);
     state.recent = [t.src].concat(state.recent.filter(s=>s!==t.src)).slice(0,20);
     store.set('recent', state.recent);
+    if (state.filter === 'top') applyView();
   }
 });
 ['pause','ended'].forEach(ev => audio.addEventListener(ev, () => {
@@ -700,7 +732,7 @@ document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click'
 /* ---------- toetsenbord & TV-afstandsbediening ---------- */
 // Van boven naar beneden; op de kijkpagina staat de speler bovenaan, anders onderaan.
 function navZones(){
-  const zones = ['.toolbar input, .toolbar select, .toolbar button', '#grid .card'];
+  const zones = ['.toolbar input, .toolbar select, .toolbar button', '#most-played button', '#grid .card'];
   zones[docked() ? 'unshift' : 'push']('#watch button, #watch a, #watch input, #watch select');
   return zones
     .map(sel => Array.from(document.querySelectorAll(sel)).filter(el => el.getClientRects().length))
@@ -713,7 +745,7 @@ function moveFocus(key){
   const box = o => o.getBoundingClientRect();
   const midX = o => box(o).left + box(o).width/2;
   let next;
-  if (z === -1) next = document.querySelector('#grid .card') || $('search-input');
+  if (z === -1) next = document.querySelector('#grid .card, #most-played button') || $('search-input');
   else if (key === 'ArrowLeft' || key === 'ArrowRight'){
     next = zones[z][zones[z].indexOf(el) + (key === 'ArrowLeft' ? -1 : 1)];
   } else {
@@ -728,7 +760,7 @@ function moveFocus(key){
     } else if (dir < 0) window.scrollTo(0,0);
   }
   if (!next) return;
-  if (next.classList.contains('card')){
+  if (next.classList.contains('card') || $('most-played').contains(next)){
     next.focus({preventScroll:true}); next.scrollIntoView({block:'center'});
   } else if (docked() && $('watch').contains(next)){
     window.scrollTo(0,0); next.focus({preventScroll:true});
@@ -756,7 +788,7 @@ function togglePlayerFocus(){
   let target = $('btn-play');
   if ($('watch').contains(el)){
     target = listFocus && listFocus.isConnected && listFocus.getClientRects().length ? listFocus
-      : $('card-'+state.current) || document.querySelector('#grid .card') || $('search-input');
+      : $('card-'+state.current) || document.querySelector('#grid .card, #most-played button') || $('search-input');
     target.scrollIntoView({block:'center'});
   } else listFocus = el === document.body ? null : el;
   document.body.classList.add('pad');
